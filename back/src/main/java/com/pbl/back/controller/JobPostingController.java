@@ -65,9 +65,9 @@ public class JobPostingController {
                     var d = p.getDetails();
                     String text = p.getTitle() + " " + p.getCompany().getName() + " " + (d == null ? "" : d.getLocation());
                     return text.toLowerCase(Locale.ROOT).contains(q.toLowerCase(Locale.ROOT))
-                            && (jobType == null || d != null && jobType.contains(String.valueOf(d.getJobType())))
-                            && (schedule == null || d != null && schedule.contains(String.valueOf(d.getSchedule())))
-                            && (workSetting == null || d != null && workSetting.contains(String.valueOf(d.getWorkSetting())));
+                            && (jobType == null || d != null && d.getJobType() != null && jobType.contains(d.getJobType().getValue()))
+                            && (schedule == null || d != null && d.getSchedule() != null && schedule.contains(d.getSchedule().getValue()))
+                            && (workSetting == null || d != null && d.getWorkSetting() != null && workSetting.contains(d.getWorkSetting().getValue()));
                 })
                 .sorted(order.thenComparing(JobPostingResponse::getId)).toList();
         int pages = Math.ceilDiv(matches.size(), 10);
