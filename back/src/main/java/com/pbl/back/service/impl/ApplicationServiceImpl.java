@@ -68,6 +68,13 @@ public class ApplicationServiceImpl implements ApplicationService {
     }
 
     @Override
+    public java.util.List<ApplicationResponse> getAllMine() {
+        return repository.findByUserIdOrderByIdDesc(currentUserService.getId()).stream()
+                .map(mapper::toResponse)
+                .toList();
+    }
+
+    @Override
     public ApplicationResponse getById(Long id) {
         boolean employer = SecurityContextHolder.getContext().getAuthentication().getAuthorities().stream()
                 .anyMatch(authority -> authority.getAuthority().equals("ROLE_EMPLOYER"));

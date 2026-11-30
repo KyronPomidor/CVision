@@ -13,23 +13,23 @@ import {
   getPostingApplicants,
   updateRequiredYears,
 } from "../../api/postings";
-import { createApplication, getCurrentApplication } from "../../api/applications";
+import { createApplication, getCurrentApplications } from "../../api/applications";
 import { getCurrentCV } from "../../api/cv";
-import { errorMessage, optionalResource } from "../../api/client";
+import { errorMessage } from "../../api/client";
 import { useJobActivity } from "../../api/jobActivity";
 import { mapPosting } from "../../api/mappers";
 
 function JobPostingPage() {
   const { jobId } = useParams();
   const { user } = useOutletContext();
-  const { saved, applied, toggleSaved, recordApplied } = useJobActivity(user.id);
+  const { saved, toggleSaved } = useJobActivity(user.id);
+  const [applied, setApplied] = useState([]);
   const [job, setJob] = useState(null);
   const [companyJobs, setCompanyJobs] = useState([]);
   const [applicants, setApplicants] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [applying, setApplying] = useState(false);
-  const [currentApplication, setCurrentApplication] = useState(null);
   const [message, setMessage] = useState(null);
 
   useEffect(() => {
@@ -47,13 +47,12 @@ function JobPostingPage() {
           setApplicants(applications);
         }
       } else if (user.role === "EMPLOYEE") {
-        const [matches, application] = await Promise.all([
+        const [matches, applications] = await Promise.all([
           getCompanyMatches(posting.company.id),
-          optionalResource(getCurrentApplication()),
+          getCurrentApplications(),
         ]);
         if (active) {
-          setCurrentApplication(application);
-          if (application) recordApplied(application.jobPostingId);
+          setApplied(applications.map((application) => application.jobPostingId));
         }
         if (active)
           setCompanyJobs(
@@ -73,18 +72,16 @@ function JobPostingPage() {
     return () => {
       active = false;
     };
-  }, [jobId, user.id, user.role, recordApplied]);
+  }, [jobId, user.id, user.role]);
 
   async function apply() {
-    if (applying || applied.includes(job.id) || currentApplication?.jobPostingId === job.id || job.status === "CLOSED") return;
+    if (applying || applied.includes(job.id) || job.status === "CLOSED") return;
     setApplying(true);
     setMessage(null);
     try {
       const cv = await getCurrentCV();
-      setCurrentApplication(
-        await createApplication({ jobPostingId: job.id, cvId: cv.id, status: "APPLIED" }),
-      );
-      recordApplied(job.id);
+      await createApplication({ jobPostingId: job.id, cvId: cv.id, status: "APPLIED" });
+      setApplied((previous) => [...previous, job.id]);
       setMessage("Application submitted.");
     } catch (err) {
       setMessage(
@@ -118,7 +115,7 @@ function JobPostingPage() {
           : undefined}
         onApply={user.role === "EMPLOYEE" ? apply : undefined}
         applying={applying}
-        applied={applied.includes(job.id) || currentApplication?.jobPostingId === job.id}
+        applied={applied.includes(job.id)}
         closed={job.status === "CLOSED"}
         isStarred={saved.includes(job.id)}
         onToggleStar={user.role === "EMPLOYEE" ? () => toggleSaved(job.id) : undefined}

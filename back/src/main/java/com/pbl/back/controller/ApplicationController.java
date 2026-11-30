@@ -27,6 +27,11 @@ public class ApplicationController {
         return service.getMine();
     }
 
+    @GetMapping("/me/all")
+    public java.util.List<ApplicationResponse> getAllMine() {
+        return service.getAllMine();
+    }
+
     @PutMapping("/{id}")
     public ApplicationResponse update(@PathVariable Long id, @Valid @RequestBody ApplicationRequest request) {
         return service.update(id, request);

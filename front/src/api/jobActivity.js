@@ -27,13 +27,12 @@ function subscribe(listener) {
   };
 }
 
-// Saved jobs and locally observed successful applications are scoped to an account.
+// Saved jobs are scoped to an account.
 export function useJobActivity(userId) {
   const key = `cvision:job-activity:${userId}`;
   const snapshot = useSyncExternalStore(subscribe, () => read(key));
   const activity = parse(snapshot);
   const saved = Array.isArray(activity.saved) ? activity.saved : [];
-  const applied = Array.isArray(activity.applied) ? activity.applied : [];
 
   const update = useCallback((type, id, toggle = false) => {
     const current = parse(read(key));
@@ -46,6 +45,5 @@ export function useJobActivity(userId) {
   }, [key]);
 
   const toggleSaved = useCallback((id) => update("saved", id, true), [update]);
-  const recordApplied = useCallback((id) => update("applied", id), [update]);
-  return { saved, applied, toggleSaved, recordApplied };
+  return { saved, toggleSaved };
 }

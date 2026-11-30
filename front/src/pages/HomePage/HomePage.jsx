@@ -6,16 +6,17 @@ import RecommandCard from "./components/RecommandCard/RecommandCard";
 import FilterCard from "./components/FilterCard/FilterCard";
 import { getMatchedPostings, getCurrentCompanyPostings, getJobPosting } from "../../api/postings";
 import { mapPosting } from "../../api/mappers";
-import { getCurrentApplication } from "../../api/applications";
+import { getCurrentApplications } from "../../api/applications";
 import { useJobActivity } from "../../api/jobActivity";
-import { errorMessage, optionalResource } from "../../api/client";
+import { errorMessage } from "../../api/client";
 
 function HomePage() {
   const { user, profile } = useOutletContext();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [selection, setSelection] = useState(null);
-  const { saved, applied, toggleSaved, recordApplied } = useJobActivity(user.id);
+  const { saved, toggleSaved } = useJobActivity(user.id);
+  const [applied, setApplied] = useState([]);
   const selectedIds = JSON.stringify(selection === "saved" ? saved : applied);
   const [jobs, setJobs] = useState(null);
   const [error, setError] = useState(null);
@@ -59,11 +60,11 @@ function HomePage() {
   useEffect(() => {
     if (!employee) return;
     let active = true;
-    optionalResource(getCurrentApplication()).then((application) => {
-      if (active && application) recordApplied(application.jobPostingId);
+    getCurrentApplications().then((applications) => {
+      if (active) setApplied(applications.map((application) => application.jobPostingId));
     }).catch((err) => { if (active) setError(err); });
     return () => { active = false; };
-  }, [employee, user.id, recordApplied]);
+  }, [employee, user.id]);
 
   function changeFilter(group, value, checked) {
     setFilters((previous) => ({
@@ -145,7 +146,7 @@ function HomePage() {
       </RecommandCard>
       {employee && selection && <p>{selection === "saved"
         ? "Saved jobs are stored in this browser for your account."
-        : "Includes the latest application from the API and applications recorded in this browser."}</p>}
+        : "Applied jobs are loaded from your applications."}</p>}
       {!visibleJobs.length && <p>{selection === "saved" ? "No saved jobs." : selection === "applied" ? "No applied jobs." : "No matching opportunities."}</p>}
 
       <FilterCard onSortChange={setSort} onFilterChange={changeFilter} />
