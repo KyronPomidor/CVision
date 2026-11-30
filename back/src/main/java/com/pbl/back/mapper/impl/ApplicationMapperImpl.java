@@ -28,6 +28,7 @@ public class ApplicationMapperImpl implements ApplicationMapper {
         return ApplicationResponse.builder()
                 .id(application.getId())
                 .userId(application.getUser().getId())
+                .email(application.getUser().getEmail())
                 .profileId(profileRepository.findByUserId(application.getUser().getId())
                         .map(CandidateProfile::getId).orElse(null))
                 .jobPostingId(application.getJobPosting().getId())

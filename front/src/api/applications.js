@@ -10,6 +10,11 @@ export async function getCurrentApplications() {
   return response.data;
 }
 
+export async function getApplicantCV(postingId, applicationId) {
+  const response = await getShared(`/postings/${postingId}/applicants/${applicationId}/cv`);
+  return response.data;
+}
+
 export async function getApplication(id) {
   const response = await getShared(`/applications/${id}`);
   return response.data;

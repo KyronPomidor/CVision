@@ -17,3 +17,7 @@
   overflow-wrap: anywhere;
 }
 
+
+.avatar {
+  text-decoration: none;
+}

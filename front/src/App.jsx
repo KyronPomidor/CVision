@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import Header from "./components/Header/Header";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import HomePage from "./pages/HomePage/HomePage";
+import CandidateProfilePage from "./pages/ProfilePage/CandidateProfilePage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import CompanyProfilePage from "./pages/CompanyProfilePage/CompanyProfilePage";
 import LoginPage from "./pages/LoginPage/LoginPage";
@@ -60,6 +61,7 @@ function App() {
           <Route element={<MainLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/applications/:applicationId/candidate" element={<CandidateProfilePage />} />
             <Route path="/companies/:companyId" element={<CompanyProfilePage />} />
             <Route path="/jobs/:jobId" element={<JobPostingPage />} />
           </Route>

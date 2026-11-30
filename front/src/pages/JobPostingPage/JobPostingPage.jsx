@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams, useOutletContext } from "react-router-dom";
+import { Link, useNavigate, useParams, useOutletContext } from "react-router-dom";
 import styles from "./JobPostingPage.module.css";
 import JobPostingEditor from "./JobPostingEditor";
 import JobHeader from "./components/JobHeader/JobHeader";
@@ -15,8 +15,10 @@ import {
   updateRequiredYears,
 } from "../../api/postings";
 import { createApplication, getCurrentApplications } from "../../api/applications";
+import { getProfile } from "../../api/profiles";
+import typography from "../../Typography.module.css";
 import { getCurrentCV } from "../../api/cv";
-import { errorMessage } from "../../api/client";
+import { errorMessage, optionalResource } from "../../api/client";
 import { useJobActivity } from "../../api/jobActivity";
 import { mapPosting } from "../../api/mappers";
 
@@ -44,9 +46,13 @@ function JobPostingPage() {
           getCurrentCompanyPostings(),
           getPostingApplicants(jobId),
         ]);
+        const enriched = await Promise.all(applications.map(async (application) => ({
+          ...application,
+          profile: application.profileId == null ? null : await optionalResource(getProfile(application.profileId)),
+        })));
         if (active) {
           setCompanyJobs(others.filter((item) => item.id !== posting.id).map(mapPosting));
-          setApplicants(applications);
+          setApplicants(enriched);
         }
       } else if (user.role === "EMPLOYEE") {
         const [matches, applications] = await Promise.all([
@@ -129,15 +135,23 @@ function JobPostingPage() {
       )}
       {message && <p role="status">{message}</p>}
       {user.role === "EMPLOYER" && job.company.userId === user.id && (
-        <section>
-          <h2>Applications</h2>
+        <section className={`${styles.card} ${styles.applications}`}>
+          <h2 className={typography.heading2}>Applications</h2>
           {applicants === null ? (
             <p>Loading applications...</p>
           ) : applicants.length ? (
             applicants.map((application) => (
-              <p key={application.id}>
-                Candidate #{application.userId} � {application.status}
-              </p>
+              <article key={application.id} className={styles.applicant}>
+                <Link to={`/applications/${application.id}/candidate`} className={styles.avatar}
+                  aria-label={`View ${application.profile?.name || "candidate"} profile`}>
+                  {application.profile?.name?.trim().charAt(0).toUpperCase() || "?"}
+                </Link>
+                <div className={styles.applicantInfo}>
+                  <h3 className={typography.mainTextImportant}>{application.profile?.name || `Candidate #${application.userId}`}</h3>
+                  {application.email && <a href={`mailto:${application.email}`}>{application.email}</a>}
+                </div>
+                <span className={styles.applicationStatus}>{application.status === "APPLIED" ? "Applied" : application.status}</span>
+              </article>
             ))
           ) : (
             <p>No applications yet.</p>

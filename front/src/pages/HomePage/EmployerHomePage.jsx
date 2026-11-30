@@ -30,6 +30,7 @@ function EmployerHomePage() {
       }
       return Promise.all([...unique.values()].map(async (application) => ({
         userId: application.userId,
+        applicationId: application.id,
         profile: application.profileId == null ? null : await optionalResource(getProfile(application.profileId)),
       })));
     }
@@ -59,10 +60,10 @@ function EmployerHomePage() {
         ) : (
           <div className={listStyles.jobsList}>
             {!candidates.length && <p className={listStyles.emptyMessage}>No applicants yet.</p>}
-            {candidates.map(({ userId, profile }) => (
+            {candidates.map(({ userId, applicationId, profile }) => (
               <article key={userId} className={jobStyles.jobCard}>
                 <div className={jobStyles.companyInfo}>
-                  <span className={cardStyles.avatar} aria-hidden="true">{profile?.name?.trim().charAt(0).toUpperCase() || "?"}</span>
+                  <Link to={`/applications/${applicationId}/candidate`} className={cardStyles.avatar} aria-label={`View ${profile?.name || "candidate"} profile`}>{profile?.name?.trim().charAt(0).toUpperCase() || "?"}</Link>
                   <h3 className={typography.heading2}>{profile?.name || `Candidate #${userId}`}</h3>
                 </div>
                 <div>
