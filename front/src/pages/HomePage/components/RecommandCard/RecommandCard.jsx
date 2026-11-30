@@ -3,7 +3,7 @@ import typography from "../../../../Typography.module.css";
 import BookLogo from "./assets/book-logo.svg?react";
 import JobCard from "./JobCard";
 
-function RecommandCard({ children, jobs = [], title = "Recommended Opportunities", actionLabel = "Apply" }) {
+function RecommandCard({ children, jobs = [], title = "Recommended Opportunities", actionLabel = "Apply", emptyMessage = "No matching opportunities." }) {
   return (
     <div className={styles.RecommandCard}>
       <div className={styles.header}>
@@ -12,6 +12,7 @@ function RecommandCard({ children, jobs = [], title = "Recommended Opportunities
       </div>
 
       <div className={styles.jobsList}>
+        {!jobs.length && <p className={`${typography.mainText} ${styles.emptyMessage}`}>{emptyMessage}</p>}
         {jobs.map((job) => (
           <JobCard
             key={job.id}

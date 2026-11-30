@@ -33,3 +33,7 @@
   overflow: scroll;
   scrollbar-width: none;
 }
+
+.emptyMessage {
+  color: var(--color-text-muted);
+}

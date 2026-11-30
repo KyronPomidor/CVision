@@ -134,9 +134,10 @@ function HomePage() {
       <RecommandCard
         jobs={visibleJobs}
         title={user.role === "EMPLOYER" ? "Your company postings" : "Recommended Opportunities"}
+        emptyMessage={selection === "saved" ? "No saved jobs." : selection === "applied" ? "No applied jobs." : "No matching opportunities."}
         actionLabel="View job"
       >
-        {employee && !selection && (
+        {employee && !selection && pagination.totalPages > 0 && (
           <nav aria-label="Postings pages" className={styles.pagination}>
             <button disabled={pagination.page === 0} onClick={() => setRequested({ key, page: pagination.page - 1 })}>Previous</button>
             <span>{pagination.totalPages ? `Page ${pagination.page + 1} of ${pagination.totalPages}` : "No pages"}</span>
@@ -144,10 +145,7 @@ function HomePage() {
           </nav>
         )}
       </RecommandCard>
-      {employee && selection && <p>{selection === "saved"
-        ? "Saved jobs are stored in this browser for your account."
-        : "Applied jobs are loaded from your applications."}</p>}
-      {!visibleJobs.length && <p>{selection === "saved" ? "No saved jobs." : selection === "applied" ? "No applied jobs." : "No matching opportunities."}</p>}
+
 
       <FilterCard onSortChange={setSort} onFilterChange={changeFilter} />
     </div>
