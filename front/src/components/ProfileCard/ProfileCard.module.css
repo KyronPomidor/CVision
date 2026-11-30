@@ -131,3 +131,13 @@
   opacity: 0.6;
   cursor: wait;
 }
+
+.initialAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 600;
+}

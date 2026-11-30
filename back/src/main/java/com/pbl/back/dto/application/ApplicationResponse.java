@@ -12,6 +12,7 @@ public class ApplicationResponse {
 
     private Long id;
     private Long userId;
+    private Long profileId;
     private Long jobPostingId;
     private Long cvId;
     private ApplicationStatus status;

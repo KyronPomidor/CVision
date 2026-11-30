@@ -33,11 +33,16 @@ function ProfileCard({
   onCancel,
 }) {
   const isProfileVariant = variant === "profile";
+  const isEmployerVariant = variant === "employer";
 
   return (
     <div className={`${styles.profileCard} ${isProfileVariant ? styles.profileVariant : ""}`}>
       <div className={styles.photoBox}>
-        {editing ? (
+        {isEmployerVariant ? (
+          <span className={`${styles.profileLogo} ${styles.initialAvatar}`} aria-hidden="true">
+            {name?.trim().charAt(0).toUpperCase() || "?"}
+          </span>
+        ) : editing ? (
           <button
             type="button"
             className={styles.photoButton}
@@ -58,9 +63,9 @@ function ProfileCard({
         <h2 className={`${styles.profileName} ${typography.heading2}`}>{name}</h2>
       </div>
 
-      <ContactInfo email={email} phone={phone} location={location} />
+      <ContactInfo email={email} phone={phone} location={location} emailOnly={isEmployerVariant} />
 
-      <AboutMe
+      {!isEmployerVariant && <AboutMe
         aboutMe={aboutMe}
         onEditProfile={onEditProfile}
         showEditButton={!isProfileVariant}
@@ -68,9 +73,9 @@ function ProfileCard({
         saving={saving}
         description={description}
         onDescriptionChange={onDescriptionChange}
-      />
+      />}
 
-      {isProfileVariant ? (
+      {isEmployerVariant ? null : isProfileVariant ? (
         <div className={styles.profileActions}>
           {!editing && (
             <button
@@ -91,7 +96,11 @@ function ProfileCard({
           >
             {!editing && <PencilLogo className={styles.pencilLogo} />}
             <p className={`${styles.editContent} ${typography.heading2}`}>
-              {editing ? (saving ? "Saving..." : "Save") : "Edit"}
+              {isEmployerVariant ? (
+          <span className={`${styles.profileLogo} ${styles.initialAvatar}`} aria-hidden="true">
+            {name?.trim().charAt(0).toUpperCase() || "?"}
+          </span>
+        ) : editing ? (saving ? "Saving..." : "Save") : "Edit"}
             </p>
           </button>
           {editing && (

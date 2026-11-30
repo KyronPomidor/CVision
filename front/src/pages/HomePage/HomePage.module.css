@@ -28,3 +28,17 @@
   opacity: .45;
   cursor: default;
 }
+
+.employerProfile {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.companyButton {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  text-align: center;
+  text-decoration: none;
+}

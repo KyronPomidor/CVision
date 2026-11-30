@@ -4,13 +4,14 @@ import styles from "./HomePage.module.css";
 import ProfileCard from "../../components/ProfileCard/ProfileCard";
 import RecommandCard from "./components/RecommandCard/RecommandCard";
 import FilterCard from "./components/FilterCard/FilterCard";
+import EmployerHomePage from "./EmployerHomePage";
 import { getMatchedPostings, getCurrentCompanyPostings, getJobPosting } from "../../api/postings";
 import { mapPosting } from "../../api/mappers";
 import { getCurrentApplications } from "../../api/applications";
 import { useJobActivity } from "../../api/jobActivity";
 import { errorMessage } from "../../api/client";
 
-function HomePage() {
+function CandidateHomePage() {
   const { user, profile } = useOutletContext();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -150,6 +151,11 @@ function HomePage() {
       <FilterCard onSortChange={setSort} onFilterChange={changeFilter} />
     </div>
   );
+}
+
+function HomePage() {
+  const { user } = useOutletContext();
+  return user.role === "EMPLOYER" ? <EmployerHomePage /> : <CandidateHomePage />;
 }
 
 export default HomePage;

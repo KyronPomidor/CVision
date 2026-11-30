@@ -4,12 +4,17 @@ import com.pbl.back.domain.entity.Application;
 import com.pbl.back.dto.application.ApplicationRequest;
 import com.pbl.back.dto.application.ApplicationResponse;
 import com.pbl.back.mapper.ApplicationMapper;
+import com.pbl.back.domain.entity.CandidateProfile;
+import com.pbl.back.repository.CandidateProfileRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
 @Component
+@RequiredArgsConstructor
 public class ApplicationMapperImpl implements ApplicationMapper {
+    private final CandidateProfileRepository profileRepository;
 
     @Override
     public Application toEntity(ApplicationRequest request) {
@@ -23,6 +28,8 @@ public class ApplicationMapperImpl implements ApplicationMapper {
         return ApplicationResponse.builder()
                 .id(application.getId())
                 .userId(application.getUser().getId())
+                .profileId(profileRepository.findByUserId(application.getUser().getId())
+                        .map(CandidateProfile::getId).orElse(null))
                 .jobPostingId(application.getJobPosting().getId())
                 .cvId(application.getCv().getId())
                 .status(application.getStatus())
