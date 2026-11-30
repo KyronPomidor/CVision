@@ -13,6 +13,9 @@ function JobDescription({
   onApply,
   applying,
   applied,
+  closed,
+  isStarred,
+  onToggleStar,
   ...props
 }) {
   const [editingId, setEditingId] = useState(null);
@@ -70,18 +73,19 @@ function JobDescription({
           <button
             className={`${typography.heading2} ${styles.apply}`}
             onClick={onApply}
-            disabled={applying || applied}
+            disabled={applying || applied || closed}
           >
-            {applying ? "Applying..." : applied ? "Unavailable" : "Apply"}
+            {applying ? "Applying..." : applied ? "Applied" : closed ? "Unavailable" : "Apply"}
           </button>
         )}
         <button
           type="button"
           className={styles.favorite}
-          disabled
-          title="Saved jobs are not supported yet"
-          aria-pressed={false}
-          aria-label="Saved jobs are not supported yet"
+          disabled={!onToggleStar}
+          onClick={onToggleStar}
+          title={isStarred ? "Remove from saved jobs" : "Save job"}
+          aria-pressed={isStarred || false}
+          aria-label={isStarred ? "Remove from saved jobs" : "Save job"}
         >
           <Star className={styles.starLogo} />
         </button>

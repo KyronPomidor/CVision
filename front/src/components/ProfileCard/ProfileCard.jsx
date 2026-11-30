@@ -16,6 +16,8 @@ function ProfileCard({
   phone,
   location,
   aboutMe,
+  activeJobs,
+  onSelectJobs,
   appliedJobs,
   savedJobs,
   cvViews,
@@ -105,6 +107,8 @@ function ProfileCard({
         </div>
       ) : appliedJobs ? (
         <Achievements
+          activeJobs={activeJobs}
+          onSelectJobs={onSelectJobs}
           appliedJobs={appliedJobs}
           savedJobs={savedJobs}
           cvViews={cvViews}

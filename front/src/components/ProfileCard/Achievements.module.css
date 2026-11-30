@@ -11,6 +11,7 @@
 }
 
 .achievements::after {
+  display: none;
   content: "";
   position: absolute;
   top: 50%;
@@ -108,4 +109,26 @@
 .paperLogo path,
 .envelopeLogo path {
   stroke: var(--color-primary);
+}
+
+.activityButton {
+  border: none;
+  border-radius: 5px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.activityButton:hover,
+.activityButton[aria-pressed="true"] {
+  background: var(--color-background-accent);
+}
+.activityButton[aria-pressed="true"] {
+  outline: 2px solid var(--color-primary);
+}
+.activityButton svg {
+  width: 32px;
+  height: 32px;
 }

@@ -16,11 +16,13 @@ import {
 import { createApplication, getCurrentApplication } from "../../api/applications";
 import { getCurrentCV } from "../../api/cv";
 import { errorMessage, optionalResource } from "../../api/client";
+import { useJobActivity } from "../../api/jobActivity";
 import { mapPosting } from "../../api/mappers";
 
 function JobPostingPage() {
   const { jobId } = useParams();
   const { user } = useOutletContext();
+  const { saved, applied, toggleSaved, recordApplied } = useJobActivity(user.id);
   const [job, setJob] = useState(null);
   const [companyJobs, setCompanyJobs] = useState([]);
   const [applicants, setApplicants] = useState(null);
@@ -49,7 +51,10 @@ function JobPostingPage() {
           getCompanyMatches(posting.company.id),
           optionalResource(getCurrentApplication()),
         ]);
-        if (active) setCurrentApplication(application);
+        if (active) {
+          setCurrentApplication(application);
+          if (application) recordApplied(application.jobPostingId);
+        }
         if (active)
           setCompanyJobs(
             matches
@@ -68,9 +73,10 @@ function JobPostingPage() {
     return () => {
       active = false;
     };
-  }, [jobId, user.id, user.role]);
+  }, [jobId, user.id, user.role, recordApplied]);
 
   async function apply() {
+    if (applying || applied.includes(job.id) || currentApplication?.jobPostingId === job.id || job.status === "CLOSED") return;
     setApplying(true);
     setMessage(null);
     try {
@@ -78,6 +84,7 @@ function JobPostingPage() {
       setCurrentApplication(
         await createApplication({ jobPostingId: job.id, cvId: cv.id, status: "APPLIED" }),
       );
+      recordApplied(job.id);
       setMessage("Application submitted.");
     } catch (err) {
       setMessage(
@@ -111,7 +118,10 @@ function JobPostingPage() {
           : undefined}
         onApply={user.role === "EMPLOYEE" ? apply : undefined}
         applying={applying}
-        applied={currentApplication?.jobPostingId === job.id || job.status === "CLOSED"}
+        applied={applied.includes(job.id) || currentApplication?.jobPostingId === job.id}
+        closed={job.status === "CLOSED"}
+        isStarred={saved.includes(job.id)}
+        onToggleStar={user.role === "EMPLOYEE" ? () => toggleSaved(job.id) : undefined}
         description={job.description}
       />
       <Sidebar className={`${styles.sidebar}`} data={job.details} perks={[]} />

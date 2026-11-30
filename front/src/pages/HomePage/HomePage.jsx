@@ -4,14 +4,19 @@ import styles from "./HomePage.module.css";
 import ProfileCard from "../../components/ProfileCard/ProfileCard";
 import RecommandCard from "./components/RecommandCard/RecommandCard";
 import FilterCard from "./components/FilterCard/FilterCard";
-import { getMatchedPostings, getCurrentCompanyPostings } from "../../api/postings";
+import { getMatchedPostings, getCurrentCompanyPostings, getJobPosting } from "../../api/postings";
 import { mapPosting } from "../../api/mappers";
-import { errorMessage } from "../../api/client";
+import { getCurrentApplication } from "../../api/applications";
+import { useJobActivity } from "../../api/jobActivity";
+import { errorMessage, optionalResource } from "../../api/client";
 
 function HomePage() {
   const { user, profile } = useOutletContext();
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const [selection, setSelection] = useState(null);
+  const { saved, applied, toggleSaved, recordApplied } = useJobActivity(user.id);
+  const selectedIds = JSON.stringify(selection === "saved" ? saved : applied);
   const [jobs, setJobs] = useState(null);
   const [error, setError] = useState(null);
   const [sort, setSort] = useState("Compatibility");
@@ -30,10 +35,16 @@ function HomePage() {
 
   useEffect(() => {
     let active = true;
-    const request = employee ? getMatchedPostings(matchQuery) : getCurrentCompanyPostings();
+    const request = employee && selection
+      ? Promise.all(JSON.parse(selectedIds).map(async (id) => {
+          try { return await getJobPosting(id); }
+          catch (err) { if (err.response?.status === 404) return null; throw err; }
+        })).then((items) => ({ items: items.filter(Boolean), page: 0, totalPages: 0 }))
+      : employee ? getMatchedPostings(matchQuery) : getCurrentCompanyPostings();
     request
       .then((data) => {
         if (!active) return;
+        setError(null);
         if (employee) setPagination({ page: data.page, totalPages: data.totalPages });
         setJobs((employee ? data.items : data).map(mapPosting));
       })
@@ -43,7 +54,16 @@ function HomePage() {
     return () => {
       active = false;
     };
-  }, [employee, matchQuery]);
+  }, [employee, matchQuery, selection, selectedIds]);
+
+  useEffect(() => {
+    if (!employee) return;
+    let active = true;
+    optionalResource(getCurrentApplication()).then((application) => {
+      if (active && application) recordApplied(application.jobPostingId);
+    }).catch((err) => { if (active) setError(err); });
+    return () => { active = false; };
+  }, [employee, user.id, recordApplied]);
 
   function changeFilter(group, value, checked) {
     setFilters((previous) => ({
@@ -79,7 +99,12 @@ function HomePage() {
       if (sort === "Recency") return new Date(b.createdAt) - new Date(a.createdAt);
       return (b.matchPercent ?? -1) - (a.matchPercent ?? -1);
     })
-    .map((job) => ({ ...job, onApply: () => navigate(`/jobs/${job.id}`) }));
+    .map((job) => ({
+      ...job,
+      isStarred: saved.includes(job.id),
+      onToggleStar: employee ? () => toggleSaved(job.id) : undefined,
+      onApply: () => navigate(`/jobs/${job.id}`),
+    }));
 
   return (
     <div className={styles.HomePage}>
@@ -93,8 +118,10 @@ function HomePage() {
             phone={profile.phone}
             location={profile.location}
             aboutMe={profile.aboutMe}
-            appliedJobs={profile.appliedJobs}
-            savedJobs={profile.savedJobs}
+            appliedJobs={applied}
+            activeJobs={selection}
+            onSelectJobs={(value) => setSelection((previous) => previous === value ? null : value)}
+            savedJobs={saved}
             cvViews={profile.cvViews}
             reachouts={profile.reachouts}
             onEditProfile={() => navigate("/profile?edit=true")}
@@ -108,7 +135,7 @@ function HomePage() {
         title={user.role === "EMPLOYER" ? "Your company postings" : "Recommended Opportunities"}
         actionLabel="View job"
       >
-        {employee && (
+        {employee && !selection && (
           <nav aria-label="Postings pages" className={styles.pagination}>
             <button disabled={pagination.page === 0} onClick={() => setRequested({ key, page: pagination.page - 1 })}>Previous</button>
             <span>{pagination.totalPages ? `Page ${pagination.page + 1} of ${pagination.totalPages}` : "No pages"}</span>
@@ -116,7 +143,10 @@ function HomePage() {
           </nav>
         )}
       </RecommandCard>
-      {!visibleJobs.length && <p>No matching opportunities.</p>}
+      {employee && selection && <p>{selection === "saved"
+        ? "Saved jobs are stored in this browser for your account."
+        : "Includes the latest application from the API and applications recorded in this browser."}</p>}
+      {!visibleJobs.length && <p>{selection === "saved" ? "No saved jobs." : selection === "applied" ? "No applied jobs." : "No matching opportunities."}</p>}
 
       <FilterCard onSortChange={setSort} onFilterChange={changeFilter} />
     </div>
