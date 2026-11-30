@@ -134,7 +134,8 @@ function CompanyProfilePage() {
         <CompanyDetailsCard details={displayed.details} editing={editing} saving={saving}
           onChange={changeDetails} location={displayed.location}
           onLocationChange={(location) => setDraft({ ...draft, location })} />
-        {jobs.length > 0 && <JobOffersCard name={displayed.name} logo={displayed.logo} jobs={jobs} />}
+        {(jobs.length > 0 || owner && company?.id) && <JobOffersCard name={displayed.name} logo={displayed.logo} jobs={jobs}
+          onCreate={owner && company?.id && !editing ? () => navigate("/jobs/new") : undefined} />}
         {user.role === "EMPLOYEE" && <p>Postings shown are limited to your matched opportunities.</p>}
       </div>
     </form>

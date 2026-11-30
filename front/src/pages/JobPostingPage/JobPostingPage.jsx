@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { useParams, useOutletContext } from "react-router-dom";
+import { useNavigate, useParams, useOutletContext } from "react-router-dom";
 import styles from "./JobPostingPage.module.css";
+import JobPostingEditor from "./JobPostingEditor";
 import JobHeader from "./components/JobHeader/JobHeader";
 import JobDescription from "./components/JobDescription/JobDescription";
 import Sidebar from "./components/Sidebar/Sidebar";
@@ -21,6 +22,7 @@ import { mapPosting } from "../../api/mappers";
 
 function JobPostingPage() {
   const { jobId } = useParams();
+  const navigate = useNavigate();
   const { user } = useOutletContext();
   const { saved, toggleSaved } = useJobActivity(user.id);
   const [applied, setApplied] = useState([]);
@@ -142,12 +144,13 @@ function JobPostingPage() {
           )}
         </section>
       )}
-      {companyJobs.length > 0 && (
+      {(companyJobs.length > 0 || user.role === "EMPLOYER" && job.company.userId === user.id) && (
         <JobOffersCard
           className={`${styles.card} ${styles.jobOffers} `}
           name={job.company.name}
           logo={job.logo}
           jobs={companyJobs}
+          onCreate={user.role === "EMPLOYER" && job.company.userId === user.id ? () => navigate("/jobs/new") : undefined}
         />
       )}
     </div>
@@ -156,7 +159,7 @@ function JobPostingPage() {
 
 function JobPostingRoute() {
   const { jobId } = useParams();
-  return <JobPostingPage key={jobId} />;
+  return jobId === "new" ? <JobPostingEditor /> : <JobPostingPage key={jobId} />;
 }
 
 export default JobPostingRoute;

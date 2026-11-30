@@ -1,0 +1,57 @@
+.editor input,
+.editor textarea,
+.editor select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--color-primary);
+  border-radius: 5px;
+  color: var(--color-text-body);
+  background: var(--color-background);
+  font-family: inherit;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--color-primary);
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions .cancel {
+  background: white;
+  color: var(--color-primary);
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.requirement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.requirement input {
+  width: 5em;
+  margin-left: 8px;
+}
+
+.requirement button {
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 24px;
+  cursor: pointer;
+}
