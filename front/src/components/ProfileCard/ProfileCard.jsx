@@ -80,7 +80,7 @@ function ProfileCard({
       />}
 
       {isEmployerVariant ? null : isCandidateVariant ? (
-        <button type="button" className={styles.editButtonBottom} onClick={onHire} disabled={hiring || hireSent || !onHire}>
+        <button type="button" className={`${styles.editButtonBottom} ${hireSent ? styles.hireSent : ""}`} onClick={onHire} disabled={hiring || hireSent || !onHire}>
           {hiring ? "Sending..." : hireSent ? "Sent" : "Hire"}
         </button>
       ) : isProfileVariant ? (
