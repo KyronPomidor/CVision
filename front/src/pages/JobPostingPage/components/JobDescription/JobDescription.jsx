@@ -11,6 +11,7 @@ function JobDescription({
   onSaveYears,
   description,
   onApply,
+  onEdit,
   applying,
   applied,
   closed,
@@ -68,7 +69,8 @@ function JobDescription({
         </div>
       </div>
       {error && <p role="alert">{error}</p>}
-      {(onApply || onToggleStar) && <div className={styles.buttonRow}>
+      {(onApply || onToggleStar || onEdit) && <div className={styles.buttonRow}>
+        {onEdit && <button type="button" className={`${typography.heading2} ${styles.apply}`} onClick={onEdit}>Edit</button>}
         {onApply && (
           <button
             className={`${typography.heading2} ${styles.apply}`}

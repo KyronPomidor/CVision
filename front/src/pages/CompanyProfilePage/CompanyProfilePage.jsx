@@ -124,9 +124,12 @@ function CompanyProfilePage() {
         {displayed.gallery.length > 0 && <GalleryCard gallery={displayed.gallery} />}
         {owner && <div className={styles.actions}>
           {editing ? <>
-            <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
+            <button key="save" type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
             <button type="button" className={styles.cancel} onClick={cancel} disabled={saving}>Cancel</button>
-          </> : <button type="button" onClick={() => setDraft({ ...company, details: { ...company.details } })}>Edit</button>}
+          </> : <button key="edit" type="button" onClick={(event) => {
+            event.preventDefault();
+            setDraft({ ...company, details: { ...company.details } });
+          }}>Edit</button>}
         </div>}
         {actionError && <p role="alert">{actionError}</p>}
       </div>

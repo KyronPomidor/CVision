@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams, useOutletContext } from "react-router-dom";
+import { Link, useNavigate, useParams, useOutletContext, useSearchParams } from "react-router-dom";
 import styles from "./JobPostingPage.module.css";
 import JobPostingEditor from "./JobPostingEditor";
 import JobHeader from "./components/JobHeader/JobHeader";
@@ -25,6 +25,7 @@ import { mapPosting } from "../../api/mappers";
 function JobPostingPage() {
   const { jobId } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user } = useOutletContext();
   const { saved, toggleSaved } = useJobActivity(user.id);
   const [applied, setApplied] = useState([]);
@@ -105,6 +106,8 @@ function JobPostingPage() {
   if (loading) return <p>Loading...</p>;
   if (error) return <p role="alert">{errorMessage(error)}</p>;
   if (!job) return <p>Job not found.</p>;
+  const owner = user.role === "EMPLOYER" && job.company.userId === user.id;
+  if (owner && searchParams.get("edit") === "true") return <JobPostingEditor posting={job} />;
 
   return (
     <div className={styles.page}>
@@ -127,6 +130,7 @@ function JobPostingPage() {
         closed={job.status === "CLOSED"}
         isStarred={saved.includes(job.id)}
         onToggleStar={user.role === "EMPLOYEE" ? () => toggleSaved(job.id) : undefined}
+        onEdit={owner ? () => navigate(`/jobs/${job.id}?edit=true`) : undefined}
         description={job.description}
       />
       <Sidebar className={`${styles.sidebar}`} data={job.details} perks={[]} />
@@ -173,7 +177,8 @@ function JobPostingPage() {
 
 function JobPostingRoute() {
   const { jobId } = useParams();
-  return jobId === "new" ? <JobPostingEditor /> : <JobPostingPage key={jobId} />;
+  const [searchParams] = useSearchParams();
+  return jobId === "new" ? <JobPostingEditor /> : <JobPostingPage key={`${jobId}-${searchParams.get("edit")}`} />;
 }
 
 export default JobPostingRoute;

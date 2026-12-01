@@ -6,19 +6,21 @@ import descriptionStyles from "./components/JobDescription/JobDescription.module
 import typography from "../../Typography.module.css";
 import JobHeader from "./components/JobHeader/JobHeader";
 import Sidebar from "./components/Sidebar/Sidebar";
-import { createJobPosting } from "../../api/postings";
+import { createJobPosting, updateJobPosting } from "../../api/postings";
 import { getAllSkills } from "../../api/skills";
 import { errorMessage } from "../../api/client";
 import { mapCompany } from "../../api/mappers";
 
-function JobPostingEditor() {
+function JobPostingEditor({ posting }) {
   const { user, company } = useOutletContext();
   const navigate = useNavigate();
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [details, setDetails] = useState({ experience: 0 });
+  const [title, setTitle] = useState(posting?.title || "");
+  const [description, setDescription] = useState(posting?.description || "");
+  const [details, setDetails] = useState({ experience: 0, ...posting?.details });
   const [skills, setSkills] = useState(null);
-  const [requirements, setRequirements] = useState({});
+  const [requirements, setRequirements] = useState(() => Object.fromEntries(
+    (posting?.skills || []).map((skill) => [skill.id, skill.yearsOfExperience ?? 0]),
+  ));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
   const [skillsError, setSkillsError] = useState(null);
@@ -37,7 +39,7 @@ function JobPostingEditor() {
     setSaving(true);
     setError(null);
     try {
-      const posting = await createJobPosting({
+      const request = {
         title: title.trim(), description: description.trim(),
         details: {
           ...details,
@@ -48,8 +50,9 @@ function JobPostingEditor() {
           experience: Number(details.experience),
         },
         requiredYearsBySkill: Object.fromEntries(Object.entries(requirements).map(([id, years]) => [id, Number(years)])),
-      });
-      navigate(`/jobs/${posting.id}`, { replace: true });
+      };
+      const saved = await (posting ? updateJobPosting(posting.id, request) : createJobPosting(request));
+      navigate(`/jobs/${saved.id}`, { replace: true });
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -99,7 +102,7 @@ function JobPostingEditor() {
         <div className={editorStyles.actions}>
           <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
           <button type="button" className={editorStyles.cancel} disabled={saving}
-            onClick={() => navigate(`/companies/${company.id}`)}>Cancel</button>
+            onClick={() => navigate(posting ? `/jobs/${posting.id}` : `/companies/${company.id}`)}>Cancel</button>
         </div>
         {error && <p role="alert">{error}</p>}
       </div>
