@@ -3,87 +3,92 @@
   align-items: center;
   gap: 20px;
   width: 100%;
-  padding: 10px 0;
-
+  padding: 14px 0;
   border: none;
-  border-bottom: 3px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
   background: none;
   font: inherit;
   color: inherit;
   text-align: left;
   cursor: pointer;
 }
-
 .notificationCard:hover {
-  background-color: var(--color-background-header);
+  background: var(--color-background-accent);
 }
-
 .notificationCard:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
-
 .avatarBox {
   position: relative;
   flex-shrink: 0;
 }
-
 .avatar {
-  width: 48px;
-  height: 48px;
+  display: block;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
-  border: var(--border-weight-light) solid var(--color-border);
+  border: 2px solid var(--color-border);
   border-radius: 5px;
 }
-
+.initialAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 600;
+}
 .badgeIcon {
   position: absolute;
-  right: -5px;
-  bottom: 0px;
+  right: -6px;
+  bottom: -5px;
   width: 20px;
   height: 20px;
-  padding: 2px;
-
-  border: 2px solid var(--color-border);
+  padding: 3px;
+  border: 2px solid var(--color-background);
   border-radius: 50%;
-  background-color: var(--color-primary);
+  background: var(--color-primary);
 }
-
 .textBlock {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   flex: 1;
   min-width: 0;
 }
-
 .company {
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--font-size-body);
   color: var(--color-primary);
-}
-
-.message {
-  color: var(--color-text-body);
-  font-size: var(--font-size-body);
-
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.metaBox {
-  display: flex;
-  align-items: flex-start;
-  height: 40px;
-}
-
-.time {
-  color: var(--color-text-body);
-  font-size: var(--font-size-comment);
-}
-
-.readArrow {
+.message {
   color: var(--color-text-body);
   font-size: var(--font-size-body);
+}
+.metaBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: stretch;
+  gap: 8px;
+  padding-top: 4px;
+}
+.time {
+  color: var(--color-text-body);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.unreadDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.readArrow {
+  color: var(--color-text-body);
+  font-size: 16px;
 }

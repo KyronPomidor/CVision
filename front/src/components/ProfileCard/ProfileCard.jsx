@@ -31,6 +31,9 @@ function ProfileCard({
   description,
   onDescriptionChange,
   onCancel,
+  onHire,
+  hiring,
+  hireSent,
 }) {
   const isProfileVariant = variant === "profile";
   const isEmployerVariant = variant === "employer";
@@ -77,7 +80,9 @@ function ProfileCard({
       />}
 
       {isEmployerVariant ? null : isCandidateVariant ? (
-        <button type="button" className={styles.editButtonBottom} disabled title="Hiring is not available yet">Hire</button>
+        <button type="button" className={styles.editButtonBottom} onClick={onHire} disabled={hiring || hireSent || !onHire}>
+          {hiring ? "Sending..." : hireSent ? "Sent" : "Hire"}
+        </button>
       ) : isProfileVariant ? (
         <div className={styles.profileActions}>
           {!editing && (

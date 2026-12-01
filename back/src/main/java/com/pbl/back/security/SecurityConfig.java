@@ -77,6 +77,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/companies/me/postings/**").hasRole("EMPLOYER")
                         .requestMatchers("/api/postings/**").hasRole("EMPLOYER")
 
+                        .requestMatchers("/api/notifications/hire/**").hasRole("EMPLOYER")
+                        .requestMatchers("/api/notifications/**").authenticated()
+
                         .requestMatchers("/api/skills/**").authenticated()
 
                         .requestMatchers("/api/users/me").authenticated()
