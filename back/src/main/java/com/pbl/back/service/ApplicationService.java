@@ -9,6 +9,8 @@ public interface ApplicationService {
 
     ApplicationResponse getMine();
 
+    List<ApplicationResponse> getAllMine();
+
     ApplicationResponse getById(Long id);
 
     ApplicationResponse update(Long id, ApplicationRequest request);

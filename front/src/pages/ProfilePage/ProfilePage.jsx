@@ -4,7 +4,6 @@ import styles from "./ProfilePage.module.css";
 import ProfileCard from "../../components/ProfileCard/ProfileCard";
 import CVInformationCard from "./components/CVInformationCard/CVInformationCard";
 import { getCurrentCV, uploadCV, updateCVInformation } from "../../api/cv";
-import { getCurrentApplication } from "../../api/applications";
 import { createProfile, updateProfile, uploadProfilePicture } from "../../api/profiles";
 import { errorMessage, optionalResource } from "../../api/client";
 import { mapProfile, mapCVInformation } from "../../api/mappers";
@@ -12,7 +11,6 @@ import { mapProfile, mapCVInformation } from "../../api/mappers";
 function ProfilePage() {
   const { user, profile, company, setAccount } = useOutletContext();
   const [cv, setCv] = useState(null);
-  const [application, setApplication] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [uploading, setUploading] = useState(false);
@@ -29,14 +27,10 @@ function ProfilePage() {
   useEffect(() => {
     if (user.role === "EMPLOYER") return;
     let active = true;
-    Promise.all([
-      optionalResource(getCurrentCV()),
-      optionalResource(getCurrentApplication()),
-    ])
-      .then(([data, mine]) => {
+    optionalResource(getCurrentCV())
+      .then((data) => {
         if (active) {
           setCv(data);
-          setApplication(mine);
         }
       })
       .catch((err) => {
@@ -170,11 +164,6 @@ function ProfilePage() {
       {uploadingPhoto && <p role="status">Uploading photo...</p>}
       {uploading && <p>Uploading CV and extracting skills...</p>}
       {actionError && <p role="alert">{actionError}</p>}
-      {application && (
-        <p>
-          Application #{application.id}: {application.status}
-        </p>
-      )}
 
       <ProfileCard
         variant="profile"

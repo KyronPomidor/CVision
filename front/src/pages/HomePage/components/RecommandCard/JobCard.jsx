@@ -82,7 +82,8 @@ function JobCard({
             className={styles.starButton}
             onClick={onToggleStar}
             disabled={!onToggleStar}
-            title="Saved jobs are not supported yet"
+            title={isStarred ? "Remove from saved jobs" : "Save job"}
+            aria-label={isStarred ? "Remove from saved jobs" : "Save job"}
             aria-pressed={isStarred}
           >
             <StarOutlineLogo className={isStarred ? styles.starActive : styles.starIcon} />

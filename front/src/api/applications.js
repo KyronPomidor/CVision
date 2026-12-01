@@ -5,6 +5,11 @@ export async function getCurrentApplication() {
   return response.data;
 }
 
+export async function getCurrentApplications() {
+  const response = await getShared("/applications/me/all");
+  return response.data;
+}
+
 export async function getApplication(id) {
   const response = await getShared(`/applications/${id}`);
   return response.data;
