@@ -60,7 +60,7 @@ function CandidateProfilePage() {
     <div className={styles.ProfilePage}>
       <div>
       <ProfileCard variant="candidate" name={profile?.name || `Candidate #${application.userId}`}
-        email={application.email} location={profile?.location} aboutMe={profile?.description}
+        email={application.email} phone={profile?.phone} location={profile?.location} aboutMe={profile?.description}
         onHire={hire} hiring={hiring} hireSent={hireSent} />
       {hireError && <p role="alert">{hireError}</p>}
       </div>

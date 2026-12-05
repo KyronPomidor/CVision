@@ -61,6 +61,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/applications/*").authenticated()
                         .requestMatchers("/api/applications/**").hasRole("EMPLOYEE")
 
+                        .requestMatchers(HttpMethod.GET, "/api/profiles/me").hasAnyRole("EMPLOYEE", "EMPLOYER")
+                        .requestMatchers(HttpMethod.POST, "/api/profiles/me").hasAnyRole("EMPLOYEE", "EMPLOYER")
+                        .requestMatchers(HttpMethod.PUT, "/api/profiles/me").hasAnyRole("EMPLOYEE", "EMPLOYER")
                         .requestMatchers("/api/profiles/me", "/api/profiles/me/**").hasRole("EMPLOYEE")
                         .requestMatchers(HttpMethod.GET, "/api/profiles/*").hasAnyRole("EMPLOYEE", "EMPLOYER")
                         .requestMatchers(HttpMethod.GET, "/api/profiles/*/picture").hasRole("EMPLOYEE")

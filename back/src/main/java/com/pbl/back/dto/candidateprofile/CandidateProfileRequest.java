@@ -16,6 +16,9 @@ public class CandidateProfileRequest {
     @Size(max = 255, message = "must be at most 255 characters")
     private String location;
 
+    @Size(max = 30, message = "must be at most 30 characters")
+    private String phone;
+
     @Size(max = 255, message = "must be at most 255 characters")
     private String education;
 

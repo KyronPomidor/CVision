@@ -14,7 +14,7 @@ import { errorMessage, optionalResource } from "../../api/client";
 import { skillLabel } from "../../components/skillLabel";
 
 function EmployerHomePage() {
-  const { user, company } = useOutletContext();
+  const { user, company, profile } = useOutletContext();
   const [candidates, setCandidates] = useState(null);
   const [error, setError] = useState(null);
 
@@ -45,7 +45,7 @@ function EmployerHomePage() {
   return (
     <div className={styles.HomePage}>
       <div className={styles.employerProfile}>
-        <ProfileCard variant="employer" name={user.accountName} email={user.email} />
+        <ProfileCard variant="employer" name={profile?.name || user.accountName} email={user.email} phone={profile?.phone} location={profile?.location} />
         <Link className={styles.companyButton} to={company ? `/companies/${company.id}` : "/companies/new"}>
           {company ? company.name : "Create company"}
         </Link>
