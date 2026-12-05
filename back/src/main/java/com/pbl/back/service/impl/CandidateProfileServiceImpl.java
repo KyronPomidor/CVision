@@ -101,6 +101,7 @@ public class CandidateProfileServiceImpl implements CandidateProfileService {
 
         profile.setName(request.getName());
         profile.setLocation(request.getLocation());
+        profile.setPhone(request.getPhone());
         profile.setEducation(request.getEducation());
         profile.setExperience(request.getExperience());
         profile.setDescription(request.getDescription());

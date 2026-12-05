@@ -97,9 +97,10 @@ class EndpointRoleMockMvcTest {
 
     @Test
     @WithMockUser(roles = "EMPLOYER")
-    void employerCannotUseEmployeeProfileMeEndpoint() throws Exception {
+    void employerCanReadOwnBasicProfileEndpoint() throws Exception {
         mockMvc.perform(get("/api/profiles/me"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isOk());
+        verify(candidateProfileService).getMe();
     }
 
     @Test
@@ -190,5 +191,21 @@ class EndpointRoleMockMvcTest {
     void anonymousUserCannotReadNotifications() throws Exception {
         mockMvc.perform(get("/api/notifications/me"))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @WithMockUser(roles = "EMPLOYER")
+    void employerCanCreateAndUpdateBasicProfileButCannotAccessCandidateFeatures() throws Exception {
+        String body = "{\"name\":\"Recruiter\",\"phone\":\"+373 69123456\",\"location\":\"Chisinau\"}";
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/profiles/me")
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isCreated());
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/profiles/me")
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/profiles/me/skills")).andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/cv/me")).andExpect(status().isForbidden());
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/profiles/me/picture"))
+                .andExpect(status().isForbidden());
     }
 }

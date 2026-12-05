@@ -49,6 +49,12 @@
   cursor: pointer;
 }
 
+.apply.unavailable:disabled {
+  background: var(--color-border);
+  color: var(--color-text-body);
+  cursor: default;
+}
+
 .favorite {
   background: var(--color-background-accent);
   border: var(--border-weight-light) solid var(--color-primary);

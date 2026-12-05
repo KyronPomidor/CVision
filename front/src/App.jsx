@@ -25,15 +25,11 @@ function MainLayout() {
     let active = true;
     async function loadAccount() {
       const user = await getCurrentUser();
-      const resource = await optionalResource(
-        user.role === "EMPLOYEE" ? getCurrentProfile() : getCurrentCompany(),
-      );
-      if (active)
-        setAccount({
-          user,
-          profile: user.role === "EMPLOYEE" ? mapProfile(resource, user) : null,
-          company: user.role === "EMPLOYER" ? resource : null,
-        });
+      const [profile, company] = await Promise.all([
+        optionalResource(getCurrentProfile()),
+        user.role === "EMPLOYER" ? optionalResource(getCurrentCompany()) : null,
+      ]);
+      if (active) setAccount({ user, profile: mapProfile(profile, user), company });
     }
     loadAccount().catch((err) => {
       if (active) setError(err);
@@ -47,7 +43,7 @@ function MainLayout() {
   if (!account) return <p>Loading...</p>;
   return (
     <>
-      <Header user={account.user} profile={account.profile} company={account.company} />
+      <Header user={account.user} profile={account.profile} company={account.company} setAccount={setAccount} />
       <Outlet context={{ ...account, setAccount }} />
     </>
   );

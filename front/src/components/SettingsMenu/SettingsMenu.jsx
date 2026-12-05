@@ -3,7 +3,7 @@ import { errorMessage } from "../../api/client";
 import { logout, enableTwoFactor, disableTwoFactor } from "../../api/auth";
 import styles from "./SettingsMenu.module.css";
 
-function SettingsMenu() {
+function SettingsMenu({ onOpenProfile }) {
   const [message, setMessage] = useState(null);
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -28,6 +28,21 @@ function SettingsMenu() {
       <div className={styles.header}>
         <h2 className={styles.title}>Settings</h2>
         <p className={styles.subtitle}>Manage your account</p>
+      </div>
+      <div className={styles.section}>
+        <p className={styles.sectionLabel}>Account</p>
+        <button type="button" className={styles.menuItem} onClick={onOpenProfile}>
+          <span className={styles.iconBox}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+            </svg>
+          </span>
+          <span className={styles.itemContent}>
+            <span className={styles.text}>Profile settings</span>
+            <span className={styles.hint}>Update your personal information</span>
+          </span>
+        </button>
       </div>
       <div className={styles.section}>
         <p className={styles.sectionLabel}>Security</p>

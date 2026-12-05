@@ -24,7 +24,6 @@ function ProfileCard({
   reachouts,
   onEditProfile,
   onUploadCV,
-  onUploadPhoto,
   editing,
   saving,
   onSave,
@@ -46,28 +45,13 @@ function ProfileCard({
           <span className={`${styles.profileLogo} ${styles.initialAvatar}`} aria-hidden="true">
             {name?.trim().charAt(0).toUpperCase() || "?"}
           </span>
-        ) : editing ? (
-          <button
-            type="button"
-            className={styles.photoButton}
-            aria-label="Upload profile photo"
-            title="Upload profile photo"
-            onClick={onUploadPhoto}
-            disabled={saving}
-          >
-            <img
-              src={photo || defaultPhoto}
-              alt={`${name} profile`}
-              className={styles.profileLogo}
-            />
-          </button>
         ) : (
           <img src={photo || defaultPhoto} alt={`${name} profile`} className={styles.profileLogo} />
         )}
         <h2 className={`${styles.profileName} ${typography.heading2}`}>{name}</h2>
       </div>
 
-      <ContactInfo email={email} phone={phone} location={location} emailOnly={isEmployerVariant} />
+      <ContactInfo email={email} phone={phone} location={location} />
 
       {!isEmployerVariant && <AboutMe
         aboutMe={aboutMe}

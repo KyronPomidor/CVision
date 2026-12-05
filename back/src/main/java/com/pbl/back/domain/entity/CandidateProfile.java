@@ -25,6 +25,9 @@ public class CandidateProfile {
 
     private String location;
 
+    @Column(length = 30)
+    private String phone;
+
     private String education;
 
     @Column(columnDefinition = "TEXT")

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "./Header.module.css";
 import Notifications from "../Notification/Notifications";
+import ProfileSettings from "../SettingsMenu/ProfileSettings";
 import SettingsMenu from "../SettingsMenu/SettingsMenu";
 import mainLogo from "../../../../Logo.svg";
 import SearchLogo from "../../assets/search-icon.svg?react";
@@ -10,9 +11,10 @@ import NotificationLogo from "./assets/notification-icon.svg?react";
 import profileLogo from "../../assets/user-icon.svg";
 import { mediaUrl } from "../../api/client";
 
-function Header({ user, profile, company }) {
+function Header({ user, profile, company, setAccount }) {
   const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState(null);
+  const [profileSettingsOpen, setProfileSettingsOpen] = useState(false);
 
   function toggleMenu(menu) {
     setOpenMenu((prev) => (prev === menu ? null : menu));
@@ -61,7 +63,7 @@ function Header({ user, profile, company }) {
               <SettingsLogo className={styles.settingsLogo} />
             </button>
 
-            {openMenu === "settings" && <SettingsMenu />}
+            {openMenu === "settings" && <SettingsMenu onOpenProfile={() => { setOpenMenu(null); setProfileSettingsOpen(true); }} />}
           </div>
 
           <button
@@ -85,6 +87,7 @@ function Header({ user, profile, company }) {
       </div>
 
       {openMenu === "notifications" && <Notifications />}
+      {profileSettingsOpen && <ProfileSettings user={user} profile={profile} setAccount={setAccount} onClose={() => setProfileSettingsOpen(false)} />}
     </header>
   );
 }
