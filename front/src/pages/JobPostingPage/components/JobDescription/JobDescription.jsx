@@ -73,7 +73,7 @@ function JobDescription({
         {onEdit && <button type="button" className={`${typography.heading2} ${styles.apply}`} onClick={onEdit}>Edit</button>}
         {onApply && (
           <button
-            className={`${typography.heading2} ${styles.apply}`}
+            className={`${typography.heading2} ${styles.apply} ${applied || closed ? styles.unavailable : ""}`}
             onClick={onApply}
             disabled={applying || applied || closed}
           >

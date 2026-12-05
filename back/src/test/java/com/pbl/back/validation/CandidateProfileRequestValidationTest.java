@@ -36,6 +36,18 @@ class CandidateProfileRequestValidationTest extends ValidationTestSupport {
         assertInvalid(request, "description", "5000");
     }
 
+    @Test
+    void phoneIsOptionalAndLimitedToThirtyCharacters() {
+        var request = validRequest();
+        assertValid(request);
+        request.setPhone("+373 (69) 123-456");
+        assertValid(request);
+        request.setPhone("");
+        assertValid(request);
+        request.setPhone("1".repeat(31));
+        assertInvalid(request, "phone", "30");
+    }
+
     private CandidateProfileRequest validRequest() {
         CandidateProfileRequest request = new CandidateProfileRequest();
         request.setName("Candidate");

@@ -14,6 +14,7 @@ public class CandidateProfileResponse {
     private Long userId;
     private String name;
     private String location;
+    private String phone;
     private String education;
     private String experience;
     private String description;

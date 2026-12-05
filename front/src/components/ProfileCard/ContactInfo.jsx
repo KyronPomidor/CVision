@@ -14,7 +14,7 @@ function ContactInfo({ email, phone, location, emailOnly = false }) {
 
       {!emailOnly && <div className={styles.telephoneBox}>
         <TelephoneLogo className={styles.telephoneLogo} />
-        <p className={typography.mainTextImportant}>{phone || "Not supported yet"}</p>
+        <p className={typography.mainTextImportant}>{phone || "Not specified yet"}</p>
       </div>}
 
       {!emailOnly && <div className={styles.locationBox}>

@@ -119,6 +119,9 @@
 }
 
 .editButtonBottom.hireSent:disabled {
+  background-color: var(--color-border);
+  color: var(--color-text-body);
+  opacity: 1;
   cursor: default;
 }
 
