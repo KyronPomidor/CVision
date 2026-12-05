@@ -4,7 +4,7 @@ import EmailLogo from "../../assets/mail-icon.svg?react";
 import TelephoneLogo from "../../assets/telephone-logo.svg?react";
 import LocationLogo from "../../assets/location-logo.svg?react";
 
-function ContactInfo({ email, phone, location }) {
+function ContactInfo({ email, phone, location, emailOnly = false }) {
   return (
     <div className={styles.contactInfo}>
       <div className={styles.emailBox}>
@@ -12,15 +12,15 @@ function ContactInfo({ email, phone, location }) {
         <p className={typography.mainTextImportant}>{email}</p>
       </div>
 
-      <div className={styles.telephoneBox}>
+      {!emailOnly && <div className={styles.telephoneBox}>
         <TelephoneLogo className={styles.telephoneLogo} />
         <p className={typography.mainTextImportant}>{phone || "Not supported yet"}</p>
-      </div>
+      </div>}
 
-      <div className={styles.locationBox}>
+      {!emailOnly && <div className={styles.locationBox}>
         <LocationLogo className={styles.locationLogo} />
         <p className={typography.mainTextImportant}>{location || "Not specified yet"}</p>
-      </div>
+      </div>}
     </div>
   );
 }

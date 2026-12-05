@@ -21,3 +21,14 @@
 .link:hover {
   text-decoration: underline;
 }
+
+.addButton {
+  align-self: flex-start;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 24px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-size: 24px;
+  cursor: pointer;
+}

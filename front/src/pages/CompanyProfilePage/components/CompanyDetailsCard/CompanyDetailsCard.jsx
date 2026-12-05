@@ -28,7 +28,7 @@ const SOCIALS = [
   { key: "facebook", label: "Facebook", icon: facebook },
 ];
 
-function CompanyDetailsCard({ details }) {
+function CompanyDetailsCard({ details, editing, saving, onChange, location, onLocationChange }) {
   const { socials = {} } = details;
   const availableSocials = SOCIALS.filter(({ key }) => socials[key]);
 
@@ -41,11 +41,26 @@ function CompanyDetailsCard({ details }) {
             key={key}
             icon={icon}
             label={label}
-            value={details[key] ?? "Not specified yet"}
+            value={editing ? <input aria-label={label} placeholder={label} value={details[key] ?? ""}
+              onChange={(event) => onChange(key, event.target.value)} disabled={saving}
+              type={key === "email" ? "email" : key === "website" ? "url" : ["size", "founded"].includes(key) ? "number" : "text"}
+              min={key === "size" ? 1 : key === "founded" ? 1800 : undefined}
+              max={key === "size" ? 1000000 : key === "founded" ? new Date().getFullYear() : undefined}
+              maxLength={key === "email" ? 254 : 255} /> : details[key] || "Not specified yet"}
           />
         ))}
       </div>
-      {availableSocials.length > 0 && (
+      {editing && <label className={typography.comment}>Company location
+        <input aria-label="Company location" placeholder="City, country" value={location || ""}
+          onChange={(event) => onLocationChange(event.target.value)} maxLength={255} disabled={saving} />
+      </label>}
+      {!editing && location && <DetailRow icon={mapPin} label="Company location" value={location} />}
+      {editing ? SOCIALS.map(({ key, label }) => (
+        <label key={key} className={typography.comment}>{label}
+          <input type="url" aria-label={label} placeholder="https://" value={details[key] || ""}
+            onChange={(event) => onChange(key, event.target.value)} maxLength={255} disabled={saving} />
+        </label>
+      )) : availableSocials.length > 0 && (
         <div className={styles.social}>
           <span className={typography.mainTextImportant}>Social Media</span>
           <div className={styles.socialList}>

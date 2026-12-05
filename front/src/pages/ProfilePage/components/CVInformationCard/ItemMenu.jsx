@@ -4,7 +4,7 @@ function ItemMenu({ editing, onClose, onEdit, onDelete, onSave, disabled }) {
   return (
     <div className={styles.menu} aria-label="Item options">
       <button type="button" aria-label="Close item menu" onClick={onClose} disabled={disabled}>
-        �
+        x
       </button>
       {editing ? (
         <button type={onSave ? "button" : "submit"} onClick={onSave} disabled={disabled}>

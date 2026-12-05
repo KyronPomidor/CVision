@@ -30,3 +30,17 @@
   background: var(--color-background-accent);
   color: var(--color-primary);
 }
+
+.logo {
+  object-fit: cover;
+}
+.logoButton {
+  border: 2px solid var(--color-primary);
+  border-radius: 15px;
+  background: var(--color-background);
+  color: var(--color-primary);
+  min-width: 112px;
+  min-height: 112px;
+  padding: 0;
+  cursor: pointer;
+}

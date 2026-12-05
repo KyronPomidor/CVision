@@ -11,6 +11,7 @@ function JobDescription({
   onSaveYears,
   description,
   onApply,
+  onEdit,
   applying,
   applied,
   closed,
@@ -68,7 +69,8 @@ function JobDescription({
         </div>
       </div>
       {error && <p role="alert">{error}</p>}
-      <div className={styles.buttonRow}>
+      {(onApply || onToggleStar || onEdit) && <div className={styles.buttonRow}>
+        {onEdit && <button type="button" className={`${typography.heading2} ${styles.apply}`} onClick={onEdit}>Edit</button>}
         {onApply && (
           <button
             className={`${typography.heading2} ${styles.apply}`}
@@ -78,7 +80,7 @@ function JobDescription({
             {applying ? "Applying..." : applied ? "Applied" : closed ? "Unavailable" : "Apply"}
           </button>
         )}
-        <button
+        {onToggleStar && <button
           type="button"
           className={styles.favorite}
           disabled={!onToggleStar}
@@ -88,8 +90,8 @@ function JobDescription({
           aria-label={isStarred ? "Remove from saved jobs" : "Save job"}
         >
           <Star className={styles.starLogo} />
-        </button>
-      </div>
+        </button>}
+      </div>}
     </div>
   );
 }

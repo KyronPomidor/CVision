@@ -28,6 +28,9 @@ class EndpointRoleMockMvcTest {
     private MockMvc mockMvc;
 
     @MockitoBean
+    private com.pbl.back.service.NotificationService notificationService;
+
+    @MockitoBean
     private CompanyService companyService;
 
     @MockitoBean
@@ -166,5 +169,26 @@ class EndpointRoleMockMvcTest {
         mockMvc.perform(get("/api/postings/41/applicants"))
                 .andExpect(status().isOk());
         verify(applicationService).getApplicantsForPosting(41L);
+    }
+
+    @Test
+    @WithMockUser(roles = "EMPLOYEE")
+    void candidateCannotSendHiringNotifications() throws Exception {
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/notifications/hire/1"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "EMPLOYER")
+    void employerCanUseHiringNotificationEndpoint() throws Exception {
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/notifications/hire/1"))
+                .andExpect(status().isOk());
+        verify(notificationService).sendHire(1L);
+    }
+
+    @Test
+    void anonymousUserCannotReadNotifications() throws Exception {
+        mockMvc.perform(get("/api/notifications/me"))
+                .andExpect(status().isUnauthorized());
     }
 }

@@ -11,6 +11,7 @@
   grid-template-areas:
     "header   header"
     "main     sidebar"
+    "applications applications"
     "gallery  gallery"
     "offers   offers";
   gap: 25px;
@@ -31,4 +32,49 @@
 }
 .jobOffers {
   grid-area: offers;
+}
+
+.applications {
+  grid-area: applications;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.applicant {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px;
+  border: var(--border-weight-light) solid var(--color-border);
+  border-radius: 10px;
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.applicantInfo {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.applicantInfo a {
+  color: var(--color-text-body);
+  text-decoration: none;
+}
+.applicationStatus {
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: var(--color-primary);
+  background: var(--color-background-accent);
 }

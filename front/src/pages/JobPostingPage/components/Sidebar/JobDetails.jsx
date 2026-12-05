@@ -31,7 +31,13 @@ const JOB_DETAILS_CONFIG = [
   { key: "contactEmail", icon: MailIcon, label: "Contact Email" },
 ];
 
-function JobDetails({ data }) {
+const OPTIONS = {
+  jobType: ["Full-time Contract", "Temporary Contract", "Internship", "Volunteer"],
+  schedule: ["Full-time", "Part-time", "Hybrid", "Flexible"],
+  workSetting: ["Remote", "On-site", "Hybrid"],
+};
+
+function JobDetails({ data, editing, saving, onChange }) {
   return (
     <div className={styles.container}>
       <h2 className={typography.heading2}>Job Details</h2>
@@ -39,13 +45,25 @@ function JobDetails({ data }) {
         {JOB_DETAILS_CONFIG.map(({ key, icon: Icon, label, format }) => {
           const rawValue = data[key];
           const displayValue =
-            rawValue == null ? "Not specified yet" : format ? format(rawValue) : rawValue;
+            rawValue == null || rawValue === "" ? "Not specified yet" : format ? format(rawValue) : rawValue;
 
           return (
             <div key={key} className={styles.row}>
               <Icon className={styles.icon} />
               <span className={typography.comment}>{label}</span>
-              <span className={`${typography.comment} ${styles.value}`}>{displayValue}</span>
+              <span className={`${typography.comment} ${styles.value}`}>{editing ? OPTIONS[key] ? (
+                <select aria-label={label} value={rawValue || ""} onChange={(event) => onChange(key, event.target.value)} disabled={saving}>
+                  <option value="">Select {label.toLowerCase()}</option>
+                  {OPTIONS[key].map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+              ) : <input aria-label={label} placeholder={label} value={rawValue ?? ""} disabled={saving}
+                onChange={(event) => onChange(key, event.target.value)}
+                type={key === "contactEmail" ? "email" : ["salary", "experience"].includes(key) ? "number" : "text"}
+                min={["salary", "experience"].includes(key) ? 0 : undefined}
+                max={key === "experience" ? 60 : key === "salary" ? 9999999999.99 : undefined}
+                step={key === "salary" ? "0.01" : key === "experience" ? "1" : undefined}
+                required={key === "experience"} maxLength={key === "contactEmail" ? 254 : 255} />
+                : displayValue}</span>
             </div>
           );
         })}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useOutletContext } from "react-router-dom";
 import Header from "./components/Header/Header";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import HomePage from "./pages/HomePage/HomePage";
+import CandidateProfilePage from "./pages/ProfilePage/CandidateProfilePage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import CompanyProfilePage from "./pages/CompanyProfilePage/CompanyProfilePage";
 import LoginPage from "./pages/LoginPage/LoginPage";
@@ -52,6 +53,17 @@ function MainLayout() {
   );
 }
 
+function MyCompanyRoute() {
+  const { user, company } = useOutletContext();
+  if (user.role !== "EMPLOYER") return <Navigate to="/" replace />;
+  return <Navigate to={company ? `/companies/${company.id}` : "/companies/new"} replace />;
+}
+
+function ProfileRoute() {
+  const { user } = useOutletContext();
+  return user.role === "EMPLOYER" ? <Navigate to="/companies" replace /> : <ProfilePage />;
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -59,8 +71,10 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
             <Route path="/" element={<HomePage />} />
-            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile" element={<ProfileRoute />} />
+            <Route path="/applications/:applicationId/candidate" element={<CandidateProfilePage />} />
             <Route path="/companies/:companyId" element={<CompanyProfilePage />} />
+            <Route path="/companies" element={<MyCompanyRoute />} />
             <Route path="/jobs/:jobId" element={<JobPostingPage />} />
           </Route>
         </Route>

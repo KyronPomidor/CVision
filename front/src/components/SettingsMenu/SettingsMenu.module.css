@@ -1,28 +1,142 @@
 .menu {
   z-index: 1000;
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 14px);
   right: 0;
-
-  background-color: var(--color-background);
+  width: min(310px, calc(100vw - 40px));
+  padding: 8px;
+  background: var(--color-background);
   border: var(--border-weight-light) solid var(--color-border);
-  border-radius: 5px;
-  box-shadow: 0 0px 20px var(--color-text-muted);
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgb(53 65 88 / 14%);
+}
+
+.header {
+  padding: 12px 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-heading);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--color-text-body);
+}
+
+.section {
+  padding: 12px 0 8px;
+}
+
+.sectionLabel {
+  padding: 0 12px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-body);
 }
 
 .menuItem {
-  background: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
   border: none;
-  cursor: pointer;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-body);
   font: inherit;
-  color: inherit;
+  text-align: left;
   cursor: pointer;
+  transition: background-color 150ms;
 }
 
 .menuItem:hover {
-  background-color: var(--color-background-header);
+  background: var(--color-background-accent);
 }
 
-.menuItem span {
-  color: #e0483e;
+.menuItem:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.menuItem:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.iconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-background-accent);
+  color: var(--color-primary);
+}
+
+.iconBox svg {
+  width: 21px;
+  height: 21px;
+}
+
+.neutralIcon {
+  background: var(--color-background-header);
+  color: var(--color-text-body);
+}
+
+.itemContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 8px;
+}
+
+.signOut {
+  color: #c3423b;
+}
+
+.signOut .iconBox,
+.signOut:hover {
+  background: #fff0ef;
+  color: #c3423b;
+}
+
+.message {
+  margin: 0 4px 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--color-background-accent);
+  color: var(--color-text-body);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  background: #fff0ef;
+  color: #c3423b;
 }

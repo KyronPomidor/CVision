@@ -12,3 +12,37 @@
   flex-direction: column;
   gap: 25px;
 }
+
+.editing input:not([type="file"]),
+.editing textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--color-primary);
+  border-radius: 5px;
+  color: var(--color-text-body);
+  background: var(--color-background);
+  font-family: inherit;
+}
+.actions {
+  display: flex;
+  gap: 15px;
+}
+.actions button {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--color-primary);
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font: inherit;
+  cursor: pointer;
+}
+.actions .cancel {
+  background: white;
+  color: var(--color-primary);
+}
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

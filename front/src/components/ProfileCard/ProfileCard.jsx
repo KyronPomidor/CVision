@@ -31,13 +31,22 @@ function ProfileCard({
   description,
   onDescriptionChange,
   onCancel,
+  onHire,
+  hiring,
+  hireSent,
 }) {
   const isProfileVariant = variant === "profile";
+  const isEmployerVariant = variant === "employer";
+  const isCandidateVariant = variant === "candidate";
 
   return (
-    <div className={`${styles.profileCard} ${isProfileVariant ? styles.profileVariant : ""}`}>
+    <div className={`${styles.profileCard} ${isProfileVariant || isCandidateVariant ? styles.profileVariant : ""}`}>
       <div className={styles.photoBox}>
-        {editing ? (
+        {isEmployerVariant || isCandidateVariant ? (
+          <span className={`${styles.profileLogo} ${styles.initialAvatar}`} aria-hidden="true">
+            {name?.trim().charAt(0).toUpperCase() || "?"}
+          </span>
+        ) : editing ? (
           <button
             type="button"
             className={styles.photoButton}
@@ -58,19 +67,23 @@ function ProfileCard({
         <h2 className={`${styles.profileName} ${typography.heading2}`}>{name}</h2>
       </div>
 
-      <ContactInfo email={email} phone={phone} location={location} />
+      <ContactInfo email={email} phone={phone} location={location} emailOnly={isEmployerVariant} />
 
-      <AboutMe
+      {!isEmployerVariant && <AboutMe
         aboutMe={aboutMe}
         onEditProfile={onEditProfile}
-        showEditButton={!isProfileVariant}
+        showEditButton={!isProfileVariant && !isCandidateVariant}
         editing={editing}
         saving={saving}
         description={description}
         onDescriptionChange={onDescriptionChange}
-      />
+      />}
 
-      {isProfileVariant ? (
+      {isEmployerVariant ? null : isCandidateVariant ? (
+        <button type="button" className={`${styles.editButtonBottom} ${hireSent ? styles.hireSent : ""}`} onClick={onHire} disabled={hiring || hireSent || !onHire}>
+          {hiring ? "Sending..." : hireSent ? "Sent" : "Hire"}
+        </button>
+      ) : isProfileVariant ? (
         <div className={styles.profileActions}>
           {!editing && (
             <button

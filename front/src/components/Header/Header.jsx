@@ -10,7 +10,7 @@ import NotificationLogo from "./assets/notification-icon.svg?react";
 import profileLogo from "../../assets/user-icon.svg";
 import { mediaUrl } from "../../api/client";
 
-function Header({ profile, company }) {
+function Header({ user, profile, company }) {
   const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState(null);
 
@@ -73,7 +73,8 @@ function Header({ profile, company }) {
             <NotificationLogo className={styles.notificationLogo} />
           </button>
 
-          <Link to="/profile" className={styles.profileButton} aria-label="Profile button">
+          <Link to={user?.role === "EMPLOYER" ? "/companies" : "/profile"} className={styles.profileButton}
+            aria-label={user?.role === "EMPLOYER" ? "Company button" : "Profile button"}>
             <img
               src={profile?.photo || mediaUrl(company?.pictureUrl || company?.logo) || profileLogo}
               alt="profileLogo"
